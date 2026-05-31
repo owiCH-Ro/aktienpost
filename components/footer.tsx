@@ -11,25 +11,25 @@ const COLUMNS: Col[] = [
   {
     heading: "Service",
     items: [
-      { href: "/#strategien", label: "Strategien" },
-      { href: "/#performance", label: "Performance" },
-      { href: "/#preise", label: "Preise" },
-      { href: "/beispiel-signal", label: "Beispiel-Signal" },
+      { href: "/#strategy", label: "Strategy" },
+      { href: "/performance", label: "Performance" },
+      { href: "/#pricing", label: "Pricing" },
+      { href: "/example-signal", label: "Example signal" },
     ],
   },
   {
-    heading: "Unternehmen",
+    heading: "Company",
     items: [
-      { href: "/kontakt", label: "Kontakt" },
-      { href: "/glossar", label: "Glossar" },
+      { href: "/contact", label: "Contact" },
+      { href: "/glossary", label: "Glossary" },
     ],
   },
   {
-    heading: "Rechtliches",
+    heading: "Legal",
     items: [
-      { href: "/impressum", label: "Impressum" },
-      { href: "/datenschutz", label: "Datenschutz" },
-      { href: "/agb", label: "AGB" },
+      { href: "/legal", label: "Legal notice" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
     ],
   },
 ];
@@ -44,12 +44,12 @@ export function Footer() {
               <span className="block text-sm leading-none font-bold">+</span>
             </span>
             <span className="text-lg font-semibold text-navy">
-              aktienpost<span className="text-gold">.</span>
+              stockpost<span className="text-gold">.</span>
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-secondary">
-            Börsensignale für Schweizer Privatanleger. Wissenschaftlich
-            getestet, einfach umzusetzen.
+            Nasdaq trading signals for everyday investors. Rigorously
+            backtested, simple to execute.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export function Footer() {
         <div className="container flex flex-col gap-3 py-6 text-xs leading-relaxed text-muted sm:py-8 md:flex-row md:items-start md:justify-between">
           <p className="max-w-3xl">{DISCLAIMER_TEXT}</p>
           <p className="md:text-right">
-            © {new Date().getFullYear()} OWITA AG — aktienpost.ch
+            © {new Date().getFullYear()} OWITA AG — stockpost.ai
           </p>
         </div>
       </div>

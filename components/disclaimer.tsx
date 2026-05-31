@@ -1,5 +1,5 @@
-/** Canonical legal disclaimer used across the site (footer + /impressum
- * + /datenschutz + /agb). Keep this as the single source of truth so
+/** Canonical legal disclaimer used across the site (footer + /legal
+ * + /privacy + /terms). Keep this as the single source of truth so
  * the four surfaces can't drift apart. When legal counsel updates the
  * wording, only this file changes. */
 
@@ -7,11 +7,11 @@
  * context (footer squeezes everything into one block; the legal pages
  * break it into paragraphs for readability). */
 export const DISCLAIMER_PARAGRAPHS: readonly string[] = [
-  "aktienpost.ch ist ein Informationsdienst der OWITA AG und bietet keine Anlageberatung und keine Anlagevermittlung. Die bereitgestellten Signale, Analysen und Informationen sind auf die von der OWITA AG entwickelten, zu einem grossen Teil automatisierten Handelsstrategien abgestimmt. Diese Informationen beziehen sich weder auf die persönlichen Anlageziele noch die finanzielle Situation oder besonderen Bedürfnisse eines spezifischen Empfängers. Eine Anlageentscheidung sollte keinesfalls ausschliesslich auf diese Informationen gestützt sein.",
-  "Die bereitgestellten Informationen stellen keine Aufforderung zum Kauf oder Verkauf von Wertpapieren dar und beinhalten keine Garantie hinsichtlich der weiteren Marktentwicklung oder der Entwicklung bestimmter Papiere. Die bereitgestellten Informationen ersetzen insbesondere nicht die eigene Recherche sowie die eigenverantwortliche Reflektion und Entscheidung durch den Leser.",
-  "Die dargestellten Backtests und Performancekennzahlen basieren auf historischen Daten und sind rückwirkend berechnet. Die Wertentwicklung in der Vergangenheit ist kein Indikator für zukünftige Ergebnisse. Backtest-Resultate unterliegen Survivorship Bias.",
-  "Anlageentscheide sollten stets im Portfoliokontext getroffen werden und Ihre persönliche Situation, Risikobereitschaft und Risikofähigkeit berücksichtigen. Jede Entscheidung, Geschäfte zu tätigen oder nicht zu tätigen, wird eigenverantwortlich getroffen. Wir empfehlen, gegebenenfalls einen Anlage-, Steuer- oder Rechtsberater zu konsultieren.",
-  "aktienpost.ch untersteht keiner prudentiellen Aufsicht. Die OWITA AG behält sich das Recht vor, die Handelsstrategien jederzeit und ohne vorhergehende Ankündigung weiterzuentwickeln. Die dadurch wiedergegebenen Informationen und Meinungen können sich jederzeit ändern.",
+  "stockpost.ai is an information service operated by OWITA AG and does not provide investment advice, brokerage, or asset management. The signals, analyses, and information provided are based on the largely automated trading strategies developed by OWITA AG. This information does not take into account the personal investment objectives, financial situation, or particular needs of any specific recipient. An investment decision should never be based solely on this information.",
+  "The information provided does not constitute an offer or solicitation to buy or sell any security and carries no guarantee regarding future market developments or the performance of any particular security. In particular, the information provided is no substitute for your own research and your own independent judgment and decision-making.",
+  "The backtests and performance figures shown are based on historical data and are calculated retroactively. Past performance is not a reliable indicator of future results. Backtest results are subject to survivorship bias.",
+  "Investment decisions should always be made in the context of your overall portfolio and should take into account your personal situation, risk tolerance, and risk capacity. Every decision to transact or not to transact is made on your own responsibility. We recommend consulting a qualified investment, tax, or legal professional where appropriate.",
+  "stockpost.ai is not a registered investment adviser and is not subject to prudential supervision. OWITA AG reserves the right to further develop the trading strategies at any time and without prior notice. The information and opinions presented may change at any time.",
 ] as const;
 
 /** Single flat paragraph (paragraphs joined with a space). Use in the

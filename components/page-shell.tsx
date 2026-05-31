@@ -1,7 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 
-/** Shared shell for simple content pages (Kontakt, legal, ...).
+/** Shared shell for simple content pages (Contact, legal, ...).
  * Renders Nav + Footer and a content container with the usual padding.
  * Children pick their own section structure within <main>. */
 export function PageShell({ children }: { children: React.ReactNode }) {
@@ -19,7 +19,7 @@ export function DraftBanner() {
   return (
     <div className="border-b border-gold/40 bg-gold/10">
       <div className="container py-3 text-center text-xs uppercase tracking-[0.18em] text-gold-dark">
-        Entwurf — juristische Prüfung ausstehend
+        Draft — pending legal review
       </div>
     </div>
   );

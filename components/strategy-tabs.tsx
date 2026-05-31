@@ -15,63 +15,69 @@ export function StrategyTabs() {
   const [active, setActive] = useState(STRATEGIES[0].slug);
   const current = STRATEGIES.find((s) => s.slug === active) ?? STRATEGIES[0];
 
+  // The site currently ships a single strategy, so the tab bar collapses
+  // to nothing. We keep the tabbed structure so adding strategies later
+  // is a one-line data change.
+  const multiple = STRATEGIES.length > 1;
+
   return (
-    <section id="strategien" className="border-b border-line">
+    <section id="strategy" className="border-b border-line">
       <div className="container py-12 sm:py-16 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow">Strategien</span>
+          <span className="eyebrow">Strategy</span>
           <h2 className="mt-5 font-serif text-[26px] leading-tight text-navy sm:mt-6 sm:text-[34px] lg:text-[44px]">
-            Vier Strategien. 10 Jahre getestet.{" "}
-            <span className="italic">Jede übertrifft ihren Index.</span>
+            One strategy. 10 years backtested.{" "}
+            <span className="italic">It beats the Nasdaq 100.</span>
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-secondary sm:mt-5 sm:text-base lg:text-lg">
-            Unsere KI-gesteuerten Algorithmen analysieren täglich Hunderte
-            von Aktien und identifizieren die besten Einstiegs- und
-            Ausstiegspunkte. Jede Strategie folgt einem eigenen, klaren
-            Regelwerk — von defensiv bis wachstumsorientiert. Wählen Sie
-            eine Strategie oder kombinieren Sie mehrere.
+            Our rules-based algorithm scans the Nasdaq 100 every day and
+            pinpoints the best entry and exit points. It follows one clear,
+            disciplined rulebook — buy strength, cut losers, protect gains.
+            No emotion, no guesswork.
           </p>
         </div>
 
-        {/* Tab bar — horizontal scroll on mobile so all 4 tabs stay readable
-            without wrapping. The negative margins + container padding let
-            the scrollable area extend edge-to-edge on small screens. */}
-        <div className="mt-8 -mx-4 overflow-x-auto px-4 sm:mt-12 sm:mx-0 sm:px-0">
-          <div
-            role="tablist"
-            aria-label="Strategien"
-            className="flex min-w-max gap-x-2 gap-y-0 border-b border-line sm:min-w-0 sm:flex-wrap"
-          >
-            {STRATEGIES.map((s) => {
-              const isActive = s.slug === active;
-              return (
-                <button
-                  key={s.slug}
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActive(s.slug)}
-                  className={[
-                    "relative -mb-px shrink-0 px-3 py-3 text-sm font-medium transition-colors sm:px-6 sm:py-4 sm:text-[15px]",
-                    isActive
-                      ? "text-navy"
-                      : "text-secondary hover:text-navy",
-                  ].join(" ")}
-                >
-                  <span className="whitespace-nowrap font-serif text-[15px] sm:text-[19px]">
-                    {s.name}
-                  </span>
-                  <span
-                    aria-hidden
+        {multiple && (
+          /* Tab bar — horizontal scroll on mobile so all tabs stay readable
+             without wrapping. The negative margins + container padding let
+             the scrollable area extend edge-to-edge on small screens. */
+          <div className="mt-8 -mx-4 overflow-x-auto px-4 sm:mt-12 sm:mx-0 sm:px-0">
+            <div
+              role="tablist"
+              aria-label="Strategies"
+              className="flex min-w-max gap-x-2 gap-y-0 border-b border-line sm:min-w-0 sm:flex-wrap"
+            >
+              {STRATEGIES.map((s) => {
+                const isActive = s.slug === active;
+                return (
+                  <button
+                    key={s.slug}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActive(s.slug)}
                     className={[
-                      "absolute inset-x-0 -bottom-px h-[2px] transition-all",
-                      isActive ? "bg-navy" : "bg-transparent",
+                      "relative -mb-px shrink-0 px-3 py-3 text-sm font-medium transition-colors sm:px-6 sm:py-4 sm:text-[15px]",
+                      isActive
+                        ? "text-navy"
+                        : "text-secondary hover:text-navy",
                     ].join(" ")}
-                  />
-                </button>
-              );
-            })}
+                  >
+                    <span className="whitespace-nowrap font-serif text-[15px] sm:text-[19px]">
+                      {s.name}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={[
+                        "absolute inset-x-0 -bottom-px h-[2px] transition-all",
+                        isActive ? "bg-navy" : "bg-transparent",
+                      ].join(" ")}
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Tab panel */}
         <TabPanel strategy={current} />
@@ -107,7 +113,7 @@ function TabPanel({ strategy: s }: { strategy: Strategy }) {
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4">
           <MetricBox label="Benchmark" value={s.keyFacts.benchmark} />
-          <MetricBox label="Aktionen / Jahr" value={s.tradesPerYear} />
+          <MetricBox label="Trades / year" value={s.tradesPerYear} />
         </div>
 
         <div className="mt-6 rounded-lg border border-gold/40 bg-gold/5 px-5 py-4">
@@ -118,10 +124,10 @@ function TabPanel({ strategy: s }: { strategy: Strategy }) {
 
         <div className="mt-8">
           <Link
-            href={`/strategien/${s.slug}`}
+            href={`/strategy/${s.slug}`}
             className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.15em] text-navy transition-colors hover:text-gold"
           >
-            Zur Detailseite
+            See full details
             <span aria-hidden>→</span>
           </Link>
         </div>
@@ -151,7 +157,7 @@ function TabPanel({ strategy: s }: { strategy: Strategy }) {
       {/* Compact perf table — spans full width under both columns */}
       <div className="w-full min-w-0 max-w-full lg:col-span-2">
         <h4 className="mb-4 text-[11px] uppercase tracking-[0.22em] text-secondary">
-          Performance nach Zeitraum
+          Performance by period
         </h4>
         <PerformanceTable
           rows={s.performanceTable}

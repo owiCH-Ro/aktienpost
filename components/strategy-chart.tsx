@@ -3,7 +3,7 @@
 import { AnimatedLineChart, type CurvePoint } from "@/components/animated-line-chart";
 import chartData from "@/data/chart_data.json";
 
-/** Full-size strategy equity curve used on the /strategien/[slug] detail
+/** Full-size strategy equity curve used on the /strategy/[slug] detail
  * pages. Thin wrapper around AnimatedLineChart — the shared component
  * handles animation, annotations, endpoint labels and footer. */
 export function StrategyChart({ slug }: { slug: string }) {

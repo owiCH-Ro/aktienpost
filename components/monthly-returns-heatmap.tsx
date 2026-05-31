@@ -8,7 +8,7 @@ interface Props {
   monthly: MonthlyRow[];
 }
 
-const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Reshape the long monthly_returns list into year × month grid +
  * compute a per-year Total (compounded) of the strategy column. */
@@ -72,13 +72,13 @@ export function MonthlyReturnsHeatmap({ monthly }: Props) {
       <table className="w-full min-w-[640px] border-collapse text-[12px] tabular-nums sm:text-[13px]">
         <thead>
           <tr className="text-[10px] uppercase tracking-[0.15em] text-muted">
-            <th className="px-2 py-2 text-left font-medium">Jahr</th>
+            <th className="px-2 py-2 text-left font-medium">Year</th>
             {MONTHS.map((m) => (
               <th key={m} className="px-1 py-2 text-right font-medium">
                 {m}
               </th>
             ))}
-            <th className="px-2 py-2 text-right font-medium">Jahr</th>
+            <th className="px-2 py-2 text-right font-medium">Year</th>
           </tr>
         </thead>
         <tbody>
@@ -93,7 +93,7 @@ export function MonthlyReturnsHeatmap({ monthly }: Props) {
                   }
                   title={
                     v == null
-                      ? `${MONTHS[i]} ${r.year} — keine Daten`
+                      ? `${MONTHS[i]} ${r.year} — no data`
                       : `${MONTHS[i]} ${r.year}: ${fmt(v)}%`
                   }
                 >

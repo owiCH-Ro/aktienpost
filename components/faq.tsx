@@ -9,44 +9,44 @@ interface Item {
 
 const ITEMS: Item[] = [
   {
-    q: "Brauche ich Börsenwissen?",
-    a: "Nein. Sie müssen lediglich wissen, wie Sie bei Ihrer Bank eine Aktie kaufen oder verkaufen. Unsere Signale sagen Ihnen genau, welche Aktie und wann. Alles andere übernimmt der Algorithmus.",
+    q: "Do I need investing experience?",
+    a: "No. You only need to know how to buy or sell a stock in your brokerage account. Our signals tell you exactly which stock and when. The algorithm handles everything else.",
   },
   {
-    q: "Wie oft muss ich handeln?",
-    a: "Je nach Strategie zwischen 8 und 12 Mal pro Jahr — also etwa alle 4 bis 6 Wochen. Pro Signal rechnen Sie mit rund 5 Minuten für die Order-Eingabe bei Ihrer Bank. Die defensive Strategie (SPI Defensiv) erfordert nur 4 Anpassungen pro Jahr.",
+    q: "How often do I have to trade?",
+    a: "On average about 12 times a year — roughly every 4 to 6 weeks. Plan on about 5 minutes per signal to place the order with your broker.",
   },
   {
-    q: "Kann ich jede Bank nutzen?",
-    a: "Ja. Sie benötigen lediglich ein Wertschriftendepot bei einer Schweizer Bank oder einem Online-Broker (z.B. Swissquote, PostFinance). Für die internationalen Strategien brauchen Sie Zugang zur US-Börse (Nasdaq) und zur deutschen Börse (Xetra) — die meisten Schweizer Broker bieten dies standardmässig an.",
+    q: "Can I use any broker?",
+    a: "Yes. You just need a brokerage account with access to US-listed stocks (Nasdaq) — for example Charles Schwab, Fidelity, Vanguard, Interactive Brokers or Robinhood. Every major US broker covers this by default.",
   },
   {
-    q: "Wie viel Geld brauche ich mindestens?",
-    a: "Wir empfehlen ein Anlagekapital von mindestens CHF 50'000 pro Strategie. Bei kleineren Beträgen werden die Transaktionskosten relativ zu hoch. Es gibt jedoch keine formelle Mindestanlage.",
+    q: "How much money do I need to start?",
+    a: "We recommend at least $25,000 in investable capital so transaction costs stay small relative to your positions. There is no formal minimum, though.",
   },
   {
-    q: "Ist das Anlageberatung?",
-    a: "Nein. aktienpost.ch ist ein reiner Informationsdienst. Wir geben keine individuellen Empfehlungen und kennen Ihre persönliche finanzielle Situation nicht. Anlageentscheide treffen Sie eigenverantwortlich.",
+    q: "Is this investment advice?",
+    a: "No. stockpost.ai is an information service only. We do not provide individual recommendations and we don't know your personal financial situation. All investment decisions are yours alone.",
   },
   {
-    q: "Was bedeutet «30 Tage kostenlos testen»?",
-    a: "Die ersten 30 Tage nach Abschluss Ihres Abonnements sind komplett kostenlos. Sie erhalten alle Signale, alle Strategien und alle Reports in vollem Umfang. Erst nach Ablauf der 30 Tage erhalten Sie die erste Rechnung. Während der Testphase können Sie jederzeit ohne Angabe von Gründen kündigen — schreiben Sie einfach eine E-Mail an info@aktienpost.ch.",
+    q: "What does the “30-day free trial” mean?",
+    a: "Your first 30 days are completely free. You get every signal, the full dashboard and all reports. You're only billed after the 30 days are up. You can cancel anytime during the trial — just email info@stockpost.ai.",
   },
   {
-    q: "Wie aktuell sind die Signale?",
-    a: "Die Signale werden jeden Börsentag nach Handelsschluss generiert und per E-Mail versandt. In der Regel erhalten Sie die E-Mail zwischen 18:00 und 19:00 Uhr. Sie haben dann bis zur Börseneröffnung am nächsten Morgen Zeit, die Order einzugeben.",
+    q: "How timely are the signals?",
+    a: "Signals are generated every trading day after the close and sent by email, usually within a couple of hours of the close. You then have until the next market open to place your order.",
   },
   {
-    q: "Was passiert in einem Crash?",
-    a: "Unsere Strategien verfügen über eingebaute Schutzmechanismen. Bei der SPI Breakout Strategie begrenzt ein automatisches Verlustlimit (-15%) jeden einzelnen Verlust. Bei SPI Defensiv wechselt der globale Schutzfilter das gesamte Portfolio in Cash. Diese Mechanismen haben sich im Corona-Crash 2020 und im Bärenmarkt 2022 bewährt.",
+    q: "What happens in a crash?",
+    a: "The strategy has built-in protection. A market filter stops opening new positions when the Nasdaq 100 is in a downtrend, and a trailing stop locks in gains after strong rallies. These mechanisms proved themselves in the 2020 Covid crash and the 2022 bear market.",
   },
   {
-    q: "Kann ich mehrere Strategien gleichzeitig nutzen?",
-    a: "Ja, das ist sogar empfehlenswert. Viele Anleger kombinieren zum Beispiel SPI Defensiv (als stabiler Kern) mit US Tech Growth (als Wachstumsmotor). Alle Pläne enthalten alle 4 Strategien.",
+    q: "Why only the Nasdaq strategy?",
+    a: "We're launching in the US with our highest-conviction model: US Tech Growth, which trades the Nasdaq 100. It returned +859% over the last 10 years versus +571% for the index. Focusing on one strategy keeps it simple — one email, one decision.",
   },
   {
-    q: "Was sind Backtests — und kann ich den Zahlen vertrauen?",
-    a: "Ein Backtest simuliert, wie eine Strategie in der Vergangenheit funktioniert hätte. Unsere Backtests decken 10 Jahre ab (2016–2026), inklusive mehrerer Krisenphasen. Wichtig: Backtests sind keine Garantie für die Zukunft. Sie zeigen aber, dass eine Strategie unter realistischen Bedingungen funktioniert. Wir kommunizieren auch die Grenzen offen — etwa den Survivorship Bias (siehe Glossar).",
+    q: "What is a backtest — and can I trust the numbers?",
+    a: "A backtest simulates how a strategy would have performed in the past. Ours covers 10 years (2016–2026), including several crisis periods. Important: a backtest is not a guarantee of future results. It does show that a strategy works under realistic conditions. We're also open about the limits — for example survivorship bias (see the glossary).",
   },
 ];
 

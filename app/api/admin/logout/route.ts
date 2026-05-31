@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const COOKIE_NAME = "aktienpost_admin";
+const COOKIE_NAME = "stockpost_admin";
 
 export async function POST(req: Request) {
   const res = NextResponse.redirect(new URL("/dashboard", req.url), {

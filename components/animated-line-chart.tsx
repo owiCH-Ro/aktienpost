@@ -77,7 +77,7 @@ function pctReturn(start: number, end: number): string {
 
 const DEFAULT_ANNOTATIONS: Annotation[] = [
   { date: "2020-03-16", label: "Covid-19" },
-  { date: "2022-09-26", label: "Zinsanstieg" },
+  { date: "2022-09-26", label: "Rate hikes" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -162,8 +162,8 @@ export function AnimatedLineChart({
   height = 400,
   heightClassName,
   annotations = DEFAULT_ANNOTATIONS,
-  footerLeft = "Auf 100 indexiert per 01. Januar 2016.",
-  footerRight = "Backtest-Daten",
+  footerLeft = "Indexed to 100 as of January 1, 2016.",
+  footerRight = "Backtest data",
   className = "",
 }: Props) {
   // IntersectionObserver-triggered visibility so the draw animation only
@@ -375,7 +375,7 @@ export function AnimatedLineChart({
       <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm">
         <LegendItem
           color="#1a2e4a"
-          label={`aktienpost ${strategyLabel}`}
+          label={`stockpost ${strategyLabel}`}
           value={strategyReturn}
           valueColor="text-navy"
           solid

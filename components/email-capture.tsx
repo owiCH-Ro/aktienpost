@@ -16,7 +16,7 @@ interface Props {
   /** Light: cream background context (hero, page body).
    *  Dark:  navy background context (CTA blocks). */
   theme?: Theme;
-  /** Submit button label. Defaults to "Kostenlos anmelden". */
+  /** Submit button label. Defaults to "Get started free". */
   ctaLabel?: string;
   /** Override the success-state copy. */
   successText?: string;
@@ -24,21 +24,21 @@ interface Props {
   className?: string;
 }
 
-const DEFAULT_SUCCESS = "Danke! Du erhältst den Teardown in Kürze per Email.";
+const DEFAULT_SUCCESS = "Thanks! You'll receive the teardown by email shortly.";
 
 const ERROR_COPY: Record<string, string> = {
-  invalid_email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
-  duplicate: "Diese Email ist bereits registriert.",
-  rate_limited: "Zu viele Anmeldungen — bitte später erneut versuchen.",
-  not_configured: "Anmeldung gerade nicht verfügbar — bitte später erneut versuchen.",
-  insert_failed: "Anmeldung fehlgeschlagen. Bitte später erneut versuchen.",
-  network: "Netzwerkfehler. Bitte erneut versuchen.",
+  invalid_email: "Please enter a valid email address.",
+  duplicate: "This email is already registered.",
+  rate_limited: "Too many signups — please try again later.",
+  not_configured: "Signup isn't available right now — please try again later.",
+  insert_failed: "Signup failed. Please try again later.",
+  network: "Network error. Please try again.",
 };
 
 export function EmailCapture({
   source,
   theme = "light",
-  ctaLabel = "Kostenlos anmelden",
+  ctaLabel = "Get started free",
   successText = DEFAULT_SUCCESS,
   className,
 }: Props) {
@@ -112,13 +112,13 @@ export function EmailCapture({
       className={["flex flex-col gap-3 sm:flex-row sm:items-start", className ?? ""].join(" ")}
     >
       <label className="flex-1">
-        <span className="sr-only">E-Mail</span>
+        <span className="sr-only">Email</span>
         <input
           type="email"
           name="email"
           required
           autoComplete="email"
-          placeholder="ihre@email.ch"
+          placeholder="you@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={inputCls}
@@ -143,7 +143,7 @@ export function EmailCapture({
       </label>
 
       <button type="submit" disabled={submitting} className={buttonCls}>
-        {submitting ? "Wird gesendet …" : ctaLabel}
+        {submitting ? "Sending …" : ctaLabel}
       </button>
 
       {status.kind === "error" && (

@@ -109,7 +109,7 @@ function fmtAxisDate(ts: number): string {
 
 function fmtTooltipDate(ts: number): string {
   const d = new Date(ts);
-  return d.toLocaleDateString("de-CH", { year: "numeric", month: "short" });
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short" });
 }
 
 export function PerformanceEquityChart({ monthly, liveStart }: Props) {
@@ -160,9 +160,9 @@ export function PerformanceEquityChart({ monthly, liveStart }: Props) {
               labelFormatter={(label) => fmtTooltipDate(Number(label))}
               formatter={(value: number, name: string) => {
                 const labelMap: Record<string, string> = {
-                  strategy_backtest: "SPI Breakout (Backtest)",
-                  strategy_live: "SPI Breakout (Live)",
-                  benchmark: "SPI Index",
+                  strategy_backtest: "US Tech Growth (Backtest)",
+                  strategy_live: "US Tech Growth (Live)",
+                  benchmark: "Nasdaq 100",
                 };
                 return [
                   typeof value === "number" ? value.toFixed(1) : value,
@@ -183,9 +183,9 @@ export function PerformanceEquityChart({ monthly, liveStart }: Props) {
               wrapperStyle={{ fontSize: 12, color: "#1a1a1a" }}
               formatter={(value: string) => {
                 const labelMap: Record<string, string> = {
-                  strategy_backtest: "SPI Breakout (Backtest)",
-                  strategy_live: "SPI Breakout (Live ab Apr 2025)",
-                  benchmark: "SPI Index",
+                  strategy_backtest: "US Tech Growth (Backtest)",
+                  strategy_live: "US Tech Growth (Live)",
+                  benchmark: "Nasdaq 100",
                 };
                 return labelMap[value] || value;
               }}
@@ -234,8 +234,8 @@ export function PerformanceEquityChart({ monthly, liveStart }: Props) {
         </ResponsiveContainer>
       </div>
       <p className="mt-3 text-center text-[11px] leading-snug text-muted">
-        Backtest 2016–2025 | Live-Tracking ab April 2025 | Vergangene
-        Performance ist kein Indikator für zukünftige Ergebnisse.
+        10-year backtest, 2016–2026 | Past performance is not a reliable
+        indicator of future results.
       </p>
     </div>
   );

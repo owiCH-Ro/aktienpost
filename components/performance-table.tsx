@@ -27,15 +27,15 @@ export function PerformanceTable({
         <table className="w-full min-w-[720px] text-[13px] sm:text-sm">
           <thead>
             <tr className="bg-cream-dark/40 text-left text-[10px] uppercase tracking-[0.15em] text-secondary sm:text-[11px]">
-              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Zeitraum</th>
-              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Rendite</th>
+              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Period</th>
+              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Return</th>
               <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">p.a.</th>
-              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Max. Rückgang</th>
+              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Max DD</th>
               <th className="border-l border-line px-3 py-3 font-medium sm:px-5 sm:py-4">
                 {benchLabel}
               </th>
               <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">p.a.</th>
-              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Max. Rückgang</th>
+              <th className="px-3 py-3 font-medium sm:px-5 sm:py-4">Max DD</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -67,7 +67,7 @@ export function PerformanceTable({
       </div>
       {/* Mobile-only swipe hint — hidden on screens where the table fits. */}
       <p className="mt-2 text-center text-[11px] text-muted sm:hidden">
-        ← horizontal scrollen →
+        ← scroll horizontally →
       </p>
       {note && (
         <p className="mt-5 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3 text-[14px] leading-relaxed text-ink/80 sm:px-5 sm:py-4 sm:text-sm">

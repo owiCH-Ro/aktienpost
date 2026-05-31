@@ -8,10 +8,10 @@ import { PageShell } from "@/components/page-shell";
 import { PerformanceEquityChart } from "@/components/performance-equity-chart";
 
 export const metadata: Metadata = {
-  title: "Performance — aktienpost.ch",
+  title: "Performance — stockpost.ai",
   description:
-    "SPI Breakout Live-Performance + 10-Jahres-Backtest. Monatliche Returns, "
-    + "Equity-Kurve, Kennzahlen — täglich aktualisiert.",
+    "US Tech Growth 10-year backtest. Monthly returns, equity curve and "
+    + "key metrics for our Nasdaq 100 strategy.",
 };
 
 interface PerfData {
@@ -35,7 +35,7 @@ function loadPerf(): PerfData {
   // Read at build/request time from the public folder. This keeps the
   // file in /public so the `compute` script on the engine side can
   // overwrite it without going through a separate import path.
-  const p = path.join(process.cwd(), "public", "spi_performance.json");
+  const p = path.join(process.cwd(), "public", "nasdaq_performance.json");
   return JSON.parse(fs.readFileSync(p, "utf-8")) as PerfData;
 }
 
@@ -49,16 +49,16 @@ export default function PerformancePage() {
         <div className="container py-10 sm:py-16 lg:py-20">
           <span className="eyebrow">Performance</span>
           <h1 className="mt-5 font-serif text-[30px] leading-[1.1] text-navy sm:mt-6 sm:text-[42px] sm:leading-[1.08] lg:text-[54px]">
-            SPI Breakout — <span className="italic">Live</span> &amp; Backtest.
+            US Tech Growth — <span className="italic">10-year</span> backtest.
           </h1>
           <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-secondary sm:mt-6 sm:text-base lg:text-lg">
-            Monatlich aktualisierte Performance-Daten der SPI-Breakout-Strategie.
-            10 Jahre Backtest seit 2016 plus Live-Tracking ab April 2025.
+            Performance data for the US Tech Growth strategy, which trades the
+            Nasdaq 100. A full 10-year backtest from 2016 through 2026.
           </p>
         </div>
       </section>
 
-      {/* Equity-Kurve */}
+      {/* Equity curve */}
       <section className="border-b border-line">
         <div className="container py-10 sm:py-14 lg:py-20">
           <PerformanceEquityChart
@@ -68,36 +68,36 @@ export default function PerformancePage() {
         </div>
       </section>
 
-      {/* Kennzahlen */}
+      {/* Key metrics */}
       <section className="border-b border-line bg-cream-dark/30">
         <div className="container py-10 sm:py-14 lg:py-20">
           <h2 className="font-serif text-[22px] leading-tight text-navy sm:text-[26px] lg:text-[30px]">
-            Kennzahlen
+            Key metrics
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 md:grid-cols-4">
             <KpiTile
-              label="Gesamtrendite"
+              label="Total return"
               value={`+${stats.total_return.toFixed(0)}%`}
               tone="navy"
-              benchmark="vs. SPI: +107.89%"
+              benchmark="vs. Nasdaq 100: +541%"
             />
             <KpiTile
               label="CAGR"
               value={`${stats.cagr.toFixed(1)}% p.a.`}
               tone="navy"
-              benchmark="vs. SPI: 7.38% p.a."
+              benchmark="vs. Nasdaq 100: ~20.6% p.a."
             />
             <KpiTile
-              label="Sharpe Ratio"
+              label="Sharpe ratio"
               value={stats.sharpe.toFixed(2)}
               tone="navy"
-              benchmark="risikoadjustiert"
+              benchmark="risk-adjusted"
             />
             <KpiTile
-              label="Max. Drawdown"
+              label="Max drawdown"
               value={`${stats.max_dd.toFixed(1)}%`}
               tone="redbrown"
-              benchmark="vs. SPI: ca. -27%"
+              benchmark="vs. Nasdaq 100: ~-36%"
             />
           </div>
         </div>
@@ -107,11 +107,11 @@ export default function PerformancePage() {
       <section className="border-b border-line">
         <div className="container py-10 sm:py-14 lg:py-20">
           <h2 className="font-serif text-[22px] leading-tight text-navy sm:text-[26px] lg:text-[30px]">
-            Monatliche Returns
+            Monthly returns
           </h2>
           <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-secondary">
-            Strategie-Returns pro Monat in Prozent. Grün = positiv, rot =
-            negativ. Letzte Spalte = compoundierter Jahresreturn.
+            Strategy returns per month, in percent. Green = positive, red =
+            negative. The last column is the compounded annual return.
           </p>
           <div className="mt-6">
             <MonthlyReturnsHeatmap monthly={monthly_returns} />
@@ -119,29 +119,28 @@ export default function PerformancePage() {
         </div>
       </section>
 
-      {/* Email-Capture (dunkler Hintergrund analog FinalCta) */}
+      {/* Email capture (dark background, mirrors FinalCta) */}
       <section className="bg-navy">
         <div className="container py-12 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-[26px] leading-tight text-cream sm:text-[32px] lg:text-[40px]">
-              Erhalte den{" "}
-              <span className="italic text-gold">kostenlosen Strategie-Teardown</span>{" "}
-              per Email
+              Get the{" "}
+              <span className="italic text-gold">free strategy teardown</span>{" "}
+              by email
             </h2>
             <ul className="mx-auto mt-7 flex max-w-xl flex-col gap-3 text-left text-[15px] leading-relaxed text-cream/80">
               <li className="flex gap-3">
                 <span className="mt-[7px] h-[6px] w-[6px] flex-none rounded-full bg-gold" aria-hidden />
-                <span>Alle Backtest-Kennzahlen im Detail (2005–2025)</span>
+                <span>Every backtest metric in detail (2016–2026)</span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-[7px] h-[6px] w-[6px] flex-none rounded-full bg-gold" aria-hidden />
-                <span>Vergleich: SPI Breakout vs. Buy &amp; Hold SPI</span>
+                <span>Comparison: US Tech Growth vs. buy &amp; hold Nasdaq 100</span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-[7px] h-[6px] w-[6px] flex-none rounded-full bg-gold" aria-hidden />
                 <span>
-                  Krisenverhalten 2008, 2020, 2022 — was hat die Strategie
-                  gemacht?
+                  Crisis behavior in 2020 and 2022 — what did the strategy do?
                 </span>
               </li>
             </ul>
@@ -149,12 +148,12 @@ export default function PerformancePage() {
               <EmailCapture
                 source="performance_page"
                 theme="dark"
-                ctaLabel="Jetzt kostenlos erhalten"
-                successText="Danke! Du erhältst den Teardown in Kürze per Email."
+                ctaLabel="Get it free"
+                successText="Thanks! You'll receive the teardown by email shortly."
               />
             </div>
             <p className="mt-4 text-[12px] text-cream/50">
-              Kein Spam. Abmeldung jederzeit per Klick.
+              No spam. Unsubscribe anytime with one click.
             </p>
           </div>
         </div>

@@ -4,20 +4,20 @@ import { DisclaimerParagraphs } from "@/components/disclaimer";
 import { DraftBanner, PageShell } from "@/components/page-shell";
 
 export const metadata: Metadata = {
-  title: "Impressum — aktienpost.ch",
-  description: "Impressum und Angaben zum Anbieter der Website aktienpost.ch.",
+  title: "Legal notice — stockpost.ai",
+  description: "Legal notice and provider information for stockpost.ai.",
 };
 
-export default function ImpressumPage() {
+export default function LegalPage() {
   return (
     <PageShell>
       <DraftBanner />
 
       <section className="border-b border-line">
         <div className="container py-10 sm:py-14 lg:py-20">
-          <span className="eyebrow">Rechtliches</span>
+          <span className="eyebrow">Legal</span>
           <h1 className="mt-6 font-serif text-[30px] leading-[1.1] text-navy sm:text-[42px] sm:leading-[1.08] lg:text-[54px]">
-            Impressum
+            Legal notice
           </h1>
         </div>
       </section>
@@ -26,10 +26,10 @@ export default function ImpressumPage() {
         <div className="container max-w-3xl space-y-10 py-14 text-[15px] leading-relaxed text-ink/85 lg:py-20">
           <div>
             <h2 className="text-[11px] uppercase tracking-[0.2em] text-secondary">
-              Anbieter
+              Provider
             </h2>
             <p className="mt-4">
-              aktienpost.ch ist ein Angebot der
+              stockpost.ai is a service operated by
             </p>
             <address className="mt-3 not-italic font-serif text-[18px] leading-relaxed text-navy">
               OWITA AG
@@ -38,31 +38,31 @@ export default function ImpressumPage() {
               <br />
               4915 St. Urban
               <br />
-              Schweiz
+              Switzerland
             </address>
           </div>
 
           <div>
             <h2 className="text-[11px] uppercase tracking-[0.2em] text-secondary">
-              Kontakt
+              Contact
             </h2>
             <ul className="mt-4 space-y-1">
               <li>
-                E-Mail:{" "}
+                Email:{" "}
                 <a
-                  href="mailto:info@aktienpost.ch"
+                  href="mailto:info@stockpost.ai"
                   className="text-navy underline underline-offset-2 hover:text-gold"
                 >
-                  info@aktienpost.ch
+                  info@stockpost.ai
                 </a>
               </li>
-              <li>UID: CHE-227.653.561</li>
+              <li>Company ID: CHE-227.653.561</li>
             </ul>
           </div>
 
           <div>
             <h2 className="text-[11px] uppercase tracking-[0.2em] text-secondary">
-              Verantwortlich für den Inhalt
+              Responsible for content
             </h2>
             <p className="mt-4">Oliver Widmer</p>
           </div>

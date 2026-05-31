@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links: Array<{ href: string; label: string }> = [
-  { href: "/#strategien", label: "Strategien" },
+  { href: "/#strategy", label: "Strategy" },
   { href: "/performance", label: "Performance" },
-  { href: "/#preise", label: "Preise" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
-  { href: "/kontakt", label: "Kontakt" },
-  { href: "/beispiel-signal", label: "Beispiel-Signal" },
+  { href: "/contact", label: "Contact" },
+  { href: "/example-signal", label: "Example signal" },
 ];
 
 export function Nav() {
@@ -52,7 +52,7 @@ export function Nav() {
             <span className="block text-sm leading-none font-bold">+</span>
           </span>
           <span className="text-xl font-semibold tracking-tight text-navy">
-            aktienpost
+            stockpost
             <span className="text-gold">.</span>
           </span>
         </Link>
@@ -70,16 +70,16 @@ export function Nav() {
         </nav>
 
         <Link
-          href="/#preise"
+          href="/#pricing"
           className="hidden lg:inline-flex items-center gap-2 rounded-md border border-gold bg-gold px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gold-dark hover:border-gold-dark"
         >
-          30 Tage kostenlos
+          30-day free trial
         </Link>
 
         {/* Mobile hamburger — visible below lg. 44x44 tap target. */}
         <button
           type="button"
-          aria-label={open ? "Menü schliessen" : "Menü öffnen"}
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -129,11 +129,11 @@ export function Nav() {
           </ul>
           <div className="container pb-5 pt-3">
             <Link
-              href="/#preise"
+              href="/#pricing"
               onClick={() => setOpen(false)}
               className="flex w-full items-center justify-center rounded-md bg-gold px-5 py-3 text-[15px] font-medium text-white shadow-sm hover:bg-gold-dark"
             >
-              30 Tage kostenlos
+              30-day free trial
             </Link>
           </div>
         </nav>

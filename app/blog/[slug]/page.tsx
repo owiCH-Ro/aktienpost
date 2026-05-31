@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { PageShell } from "@/components/page-shell";
 import {
-  formatDateDe,
+  formatDate,
   getAllPostSlugs,
   getPostBySlug,
 } from "@/lib/blog";
@@ -20,10 +20,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const post = getPostBySlug(params.slug);
   if (!post) {
-    return { title: "Artikel nicht gefunden — aktienpost.ch" };
+    return { title: "Article not found — stockpost.ai" };
   }
   return {
-    title: `${post.title} — aktienpost.ch`,
+    title: `${post.title} — stockpost.ai`,
     description: post.excerpt,
   };
 }
@@ -48,12 +48,12 @@ export default function BlogPostPage({ params }: Props) {
     },
     publisher: {
       "@type": "Organization",
-      name: "aktienpost.ch",
-      url: "https://aktienpost.ch",
+      name: "stockpost.ai",
+      url: "https://stockpost.ai",
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://aktienpost.ch/blog/${post.slug}`,
+      "@id": `https://stockpost.ai/blog/${post.slug}`,
     },
     articleSection: post.category,
   };
@@ -73,7 +73,7 @@ export default function BlogPostPage({ params }: Props) {
               href="/blog"
               className="text-[13px] text-secondary hover:text-navy"
             >
-              ← Zurück zum Blog
+              ← Back to the blog
             </Link>
             <div className="mt-8 text-[11px] uppercase tracking-[0.22em] text-gold">
               {post.category}
@@ -82,7 +82,7 @@ export default function BlogPostPage({ params }: Props) {
               {post.title}
             </h1>
             <p className="mt-6 text-[13px] text-secondary">
-              {formatDateDe(post.date)} · {post.readingTime}
+              {formatDate(post.date)} · {post.readingTime}
             </p>
           </div>
         </div>
@@ -97,17 +97,17 @@ export default function BlogPostPage({ params }: Props) {
 
           <div className="mx-auto mt-16 max-w-[720px] rounded-xl border border-gold/30 bg-gold/5 p-8 text-center">
             <h2 className="font-serif text-[24px] leading-tight text-navy sm:text-[28px]">
-              Überzeugt? Testen Sie aktienpost.ch{" "}
-              <span className="italic">30 Tage kostenlos</span>.
+              Convinced? Try stockpost.ai{" "}
+              <span className="italic">free for 30 days</span>.
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink/80">
-              30 Tage kostenlos testen. Kündigung jederzeit möglich.
+              30-day free trial. Cancel anytime.
             </p>
             <Link
-              href="/anmelden"
+              href="/signup"
               className="mt-6 inline-flex items-center justify-center rounded-md bg-gold px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-gold-dark"
             >
-              Jetzt anmelden
+              Get started
             </Link>
           </div>
         </div>
