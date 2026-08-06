@@ -9,8 +9,8 @@ export const runtime = "nodejs";
 interface ContactPayload {
   name?: unknown;
   email?: unknown;
-  betreff?: unknown;
-  nachricht?: unknown;
+  subject?: unknown;
+  message?: unknown;
   wantsPhone?: unknown;
   phone?: unknown;
   wantsDemo?: unknown;
@@ -18,15 +18,18 @@ interface ContactPayload {
   website?: unknown;
 }
 
-const ALLOWED_BETREFF = new Set([
-  "Allgemeine Frage",
-  "Frage zu einer Strategie",
-  "Technisches Problem",
-  "Kündigung/Abo",
-  "Sonstiges",
+const ALLOWED_SUBJECT = new Set([
+  "General question",
+  "Question about the strategy",
+  "Technical issue",
+  "Cancellation / billing",
+  "Other",
 ]);
 
-const FROM = "aktienpost.ch Kontakt <kontakt@aktienpost.ch>";
+// Temporary: stockpost.ai isn't verified in Resend yet, so we send via the
+// already-verified aktienpost.ch sender domain and route notifications to the
+// existing inbox. Switch both to stockpost.ai once that domain is verified.
+const FROM = "stockpost.ai Contact <contact@aktienpost.ch>";
 const TO = "info@aktienpost.ch";
 
 // 3 submissions per IP per hour.
@@ -60,19 +63,19 @@ export async function POST(req: Request) {
   // --- Validate ---
   const name = str(body.name, 100);
   const email = str(body.email, 254);
-  const betreff = str(body.betreff, 64);
-  const nachricht = str(body.nachricht, 5000);
+  const subjectField = str(body.subject, 64);
+  const message = str(body.message, 5000);
   const wantsPhone = body.wantsPhone === true;
   const wantsDemo = body.wantsDemo === true;
   const phone = wantsPhone ? str(body.phone, 40) : null;
 
   const errors: Record<string, string> = {};
-  if (!name) errors.name = "Bitte geben Sie Ihren Namen an.";
-  if (!email || !isEmail(email)) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
-  if (!betreff || !ALLOWED_BETREFF.has(betreff)) errors.betreff = "Bitte wählen Sie einen Betreff.";
-  if (!nachricht || nachricht.length < 10) errors.nachricht = "Bitte schreiben Sie eine kurze Nachricht (mind. 10 Zeichen).";
+  if (!name) errors.name = "Please enter your name.";
+  if (!email || !isEmail(email)) errors.email = "Please enter a valid email address.";
+  if (!subjectField || !ALLOWED_SUBJECT.has(subjectField)) errors.subject = "Please choose a subject.";
+  if (!message || message.length < 10) errors.message = "Please write a short message (at least 10 characters).";
   if (wantsPhone && (!phone || !/^[+\d][\d\s/().-]{5,}$/.test(phone))) {
-    errors.phone = "Bitte geben Sie eine gültige Telefonnummer an.";
+    errors.phone = "Please enter a valid phone number.";
   }
 
   if (Object.keys(errors).length > 0) {
@@ -80,24 +83,24 @@ export async function POST(req: Request) {
   }
 
   // --- Send ---
-  const subject = `[aktienpost.ch Kontakt] ${betreff} von ${name}`;
+  const subject = `[stockpost.ai Contact] ${subjectField} from ${name}`;
   const phoneLine = wantsPhone
-    ? `Rückruf:  Ja${phone ? ` (${phone})` : ""}\n`
-    : `Rückruf:  Nein\n`;
+    ? `Callback: Yes${phone ? ` (${phone})` : ""}\n`
+    : `Callback: No\n`;
   const demoLine = wantsDemo
-    ? `Demo:     Ja (persönliche Vorführung, ca. 15 Min.)\n`
-    : `Demo:     Nein\n`;
+    ? `Demo:     Yes (personal walkthrough, ~15 min)\n`
+    : `Demo:     No\n`;
   const text =
-    `Neue Kontaktanfrage via aktienpost.ch\n\n` +
+    `New contact request via stockpost.ai\n\n` +
     `Name:     ${name}\n` +
-    `E-Mail:   ${email}\n` +
-    `Betreff:  ${betreff}\n` +
+    `Email:    ${email}\n` +
+    `Subject:  ${subjectField}\n` +
     phoneLine +
     demoLine +
     `\n` +
-    `Nachricht:\n` +
+    `Message:\n` +
     `-----------\n` +
-    `${nachricht}\n`;
+    `${message}\n`;
 
   try {
     await sendPlainEmail({

@@ -69,13 +69,13 @@ export function getPostBySlug(slug: string): BlogPost | null {
   }
 }
 
-/** Format a yyyy-mm-dd date as Swiss German long-form ("25. April 2026"). */
-export function formatDateDe(iso: string): string {
+/** Format a yyyy-mm-dd date as US long-form ("April 25, 2026"). */
+export function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("de-CH", {
-    day: "numeric",
+  return d.toLocaleDateString("en-US", {
     month: "long",
+    day: "numeric",
     year: "numeric",
   });
 }

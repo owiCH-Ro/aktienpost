@@ -20,37 +20,37 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aktienpost.ch"),
-  title: "aktienpost.ch — Börsensignale für Schweizer Privatanleger",
+  metadataBase: new URL("https://stockpost.ai"),
+  title: "stockpost.ai — Nasdaq trading signals for everyday investors",
   description:
-    "aktienpost.ch — Algorithmische Börsensignale für Schweizer Privatanleger. KI-gesteuerte Handelsstrategien, über 10 Jahre getestet. 4 Strategien, ab CHF 49/Monat.",
+    "stockpost.ai — Algorithmic Nasdaq 100 trading signals for everyday US investors. A rules-based strategy, backtested over 10 years. +859% over a decade. Starting at $49/month.",
   keywords: [
-    "Börsensignale",
-    "KI-gesteuerte Trading App",
-    "algorithmisches Trading",
-    "Schweiz",
-    "SPI",
-    "Anlagestrategie",
-    "Privatanleger",
-    "Swiss Trading",
-    "Bollinger",
-    "Aktien",
+    "stock trading signals",
+    "AI trading app",
+    "algorithmic trading",
+    "Nasdaq 100",
+    "tech stocks",
+    "investment strategy",
+    "retail investors",
+    "US stocks",
+    "momentum trading",
+    "swing trading",
   ],
-  authors: [{ name: "aktienpost.ch" }],
+  authors: [{ name: "stockpost.ai" }],
   openGraph: {
-    title: "aktienpost.ch — Börsensignale für Schweizer Privatanleger",
+    title: "stockpost.ai — Nasdaq trading signals for everyday investors",
     description:
-      "4 wissenschaftlich getestete Börsenstrategien. Nur 5 Minuten Aufwand pro Signal. 30 Tage kostenlos testen. Ab CHF 49 im Monat.",
-    url: "https://aktienpost.ch",
-    siteName: "aktienpost.ch",
-    locale: "de_CH",
+      "A rules-based Nasdaq 100 strategy, backtested over 10 years. Just 5 minutes per signal. 30-day free trial. Starting at $49/month.",
+    url: "https://stockpost.ai",
+    siteName: "stockpost.ai",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "aktienpost.ch — Börsensignale für Schweizer Privatanleger",
+    title: "stockpost.ai — Nasdaq trading signals for everyday investors",
     description:
-      "4 wissenschaftlich getestete Strategien. Ab CHF 49 im Monat. 30 Tage kostenlos testen.",
+      "A rules-based Nasdaq 100 strategy. Starting at $49/month. 30-day free trial.",
   },
   icons: {
     icon: "/favicon.svg",
@@ -72,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de-CH" className={`${inter.variable} ${serif.variable}`}>
+    <html lang="en-US" className={`${inter.variable} ${serif.variable}`}>
       <head>
         <MetaPixel />
       </head>

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageShell } from "@/components/page-shell";
-import { formatDateDe, getAllPosts } from "@/lib/blog";
+import { formatDate, getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog — aktienpost.ch",
+  title: "Blog — stockpost.ai",
   description:
-    "Blog über algorithmisches Investieren, KI-gesteuerte Trading-Strategien und Schweizer Aktienmarkt. Wissen für Privatanleger.",
+    "A blog about algorithmic investing, rules-based trading strategies and the US stock market. Knowledge for everyday investors.",
 };
 
 export default function BlogPage() {
@@ -19,11 +19,11 @@ export default function BlogPage() {
         <div className="container py-10 sm:py-16 lg:py-20">
           <span className="eyebrow">Blog</span>
           <h1 className="mt-6 font-serif text-[30px] leading-[1.1] text-navy sm:text-[42px] sm:leading-[1.08] lg:text-[54px]">
-            Blog — <span className="italic">Wissen für Privatanleger</span>.
+            Blog — <span className="italic">knowledge for everyday investors</span>.
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-secondary sm:text-lg">
-            Regelmässige Artikel zu Anlagestrategien, Märkten und dem
-            Schweizer Aktienmarkt.
+            Regular articles on investment strategies, markets and the US
+            stock market.
           </p>
         </div>
       </section>
@@ -33,11 +33,11 @@ export default function BlogPage() {
           {posts.length === 0 ? (
             <div className="mx-auto max-w-2xl rounded-xl border border-line bg-white p-10 text-center">
               <div className="text-[11px] uppercase tracking-[0.22em] text-gold">
-                In Kürze
+                Coming soon
               </div>
               <h2 className="mt-4 font-serif text-[28px] leading-tight text-navy sm:text-[32px]">
-                Unsere ersten Artikel erscheinen{" "}
-                <span className="italic">in Kürze</span>.
+                Our first articles are{" "}
+                <span className="italic">coming soon</span>.
               </h2>
             </div>
           ) : (
@@ -63,13 +63,13 @@ export default function BlogPage() {
                   </p>
                   <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] text-secondary">
                     <span>
-                      {formatDateDe(post.date)} · {post.readingTime}
+                      {formatDate(post.date)} · {post.readingTime}
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}
                       className="font-medium text-gold hover:text-gold-dark"
                     >
-                      Weiterlesen →
+                      Read more →
                     </Link>
                   </div>
                 </article>

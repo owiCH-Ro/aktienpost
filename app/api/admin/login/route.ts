@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const COOKIE_NAME = "aktienpost_admin";
+const COOKIE_NAME = "stockpost_admin";
 // 30 days in seconds.
 const MAX_AGE = 30 * 24 * 60 * 60;
 

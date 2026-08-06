@@ -7,26 +7,27 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 
 interface RegisterPayload {
-  vorname?: unknown;
-  nachname?: unknown;
+  firstName?: unknown;
+  lastName?: unknown;
   email?: unknown;
   plan?: unknown;
-  telefon?: unknown;
+  phone?: unknown;
   referral?: unknown;
   /** Honeypot — real users leave this empty. */
   website?: unknown;
 }
 
-const ALLOWED_PLANS = ["basis", "plus", "premium"] as const;
+const ALLOWED_PLANS = ["standard"] as const;
 type Plan = (typeof ALLOWED_PLANS)[number];
 
 const PLAN_LABEL: Record<Plan, string> = {
-  basis: "Basis (CHF 49/Monat)",
-  plus: "Plus (CHF 99/Monat)",
-  premium: "Premium (CHF 149/Monat)",
+  standard: "US Tech Growth ($49/month)",
 };
 
-const FROM = "aktienpost.ch Anmeldungen <registrierung@aktienpost.ch>";
+// Temporary: stockpost.ai isn't verified in Resend yet, so we send via the
+// already-verified aktienpost.ch sender domain and route notifications to the
+// existing inbox. Switch both to stockpost.ai once that domain is verified.
+const FROM = "stockpost.ai Signups <signups@aktienpost.ch>";
 const TO = "info@aktienpost.ch";
 
 // 5 sign-ups per IP per hour — accommodates accidental retries without
@@ -59,22 +60,21 @@ export async function POST(req: Request) {
   }
 
   // --- Validate ---
-  const vorname = str(body.vorname, 80);
-  const nachname = str(body.nachname, 80);
+  const firstName = str(body.firstName, 80);
+  const lastName = str(body.lastName, 80);
   const email = str(body.email, 254);
-  const telefon = str(body.telefon, 40); // optional
+  const phone = str(body.phone, 40); // optional
   const referral = str(body.referral, 2000); // optional
   const planRaw =
-    typeof body.plan === "string" ? body.plan.toLowerCase().trim() : "";
+    typeof body.plan === "string" ? body.plan.toLowerCase().trim() : "standard";
   const plan: Plan | null = (ALLOWED_PLANS as readonly string[]).includes(planRaw)
     ? (planRaw as Plan)
-    : null;
+    : "standard";
 
   const errors: Record<string, string> = {};
-  if (!vorname) errors.vorname = "Bitte geben Sie Ihren Vornamen an.";
-  if (!nachname) errors.nachname = "Bitte geben Sie Ihren Nachnamen an.";
-  if (!email || !isEmail(email)) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
-  if (!plan) errors.plan = "Bitte wählen Sie einen Plan.";
+  if (!firstName) errors.firstName = "Please enter your first name.";
+  if (!lastName) errors.lastName = "Please enter your last name.";
+  if (!email || !isEmail(email)) errors.email = "Please enter a valid email address.";
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
@@ -85,21 +85,21 @@ export async function POST(req: Request) {
 
   // --- Send notification ---
   const planLabel = PLAN_LABEL[plan!];
-  const subject = `[aktienpost.ch] Neue Anmeldung: ${vorname} ${nachname} — ${planLabel}`;
+  const subject = `[stockpost.ai] New signup: ${firstName} ${lastName} — ${planLabel}`;
   const text =
-    `Neue Anmeldung via aktienpost.ch\n\n` +
-    `Vorname:       ${vorname}\n` +
-    `Nachname:      ${nachname}\n` +
-    `E-Mail:        ${email}\n` +
+    `New signup via stockpost.ai\n\n` +
+    `First name:    ${firstName}\n` +
+    `Last name:     ${lastName}\n` +
+    `Email:         ${email}\n` +
     `Plan:          ${planLabel}\n` +
-    `Telefon:       ${telefon ?? "—"}\n` +
+    `Phone:         ${phone ?? "—"}\n` +
     `\n` +
-    `Wie aufmerksam geworden:\n` +
+    `How they heard about us:\n` +
     `--------------------------\n` +
     `${referral ?? "—"}\n` +
     `\n` +
-    `Aktion: Bitte innerhalb von 24 Stunden beim Kunden melden, ` +
-    `um das Abonnement zu aktivieren.\n`;
+    `Action: Please reach out to the customer within 24 hours ` +
+    `to activate the subscription.\n`;
 
   try {
     await sendPlainEmail({

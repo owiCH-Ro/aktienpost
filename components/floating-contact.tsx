@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Discreet floating "Fragen?" link in the bottom-right corner.
- * - Hidden on /kontakt itself (no point linking to the current page).
+ * - Hidden on /contact itself (no point linking to the current page).
  * - Appears after a 5-second delay so it doesn't compete with the hero.
  * - Expands its label on hover/focus instead of using attention-grabbing
  *   animations — fits the Swiss-private-banking restraint of the rest of
@@ -21,12 +21,12 @@ export function FloatingContact() {
     return () => window.clearTimeout(t);
   }, []);
 
-  if (pathname?.startsWith("/kontakt")) return null;
+  if (pathname?.startsWith("/contact")) return null;
 
   return (
     <Link
-      href="/kontakt"
-      aria-label="Haben Sie Fragen? Schreiben Sie uns."
+      href="/contact"
+      aria-label="Have a question? Get in touch."
       className={[
         // Positioning + stacking. z-30 sits above page content but below any
         // modal/dialog (which we'd put at z-50+). 16px gutter on mobile so
@@ -47,7 +47,7 @@ export function FloatingContact() {
       ].join(" ")}
     >
       <EnvelopeIcon className="h-4 w-4 flex-none opacity-90" />
-      <span className="font-medium tracking-tight">Fragen?</span>
+      <span className="font-medium tracking-tight">Questions?</span>
       {/* Expanded copy revealed on hover/focus. max-w transition keeps the
           width animation smooth without a layout jump. */}
       <span
@@ -59,7 +59,7 @@ export function FloatingContact() {
           "group-focus-visible:ml-1 group-focus-visible:max-w-[280px] group-focus-visible:opacity-100",
         ].join(" ")}
       >
-        Haben Sie Fragen? Schreiben Sie uns.
+        Have a question? Get in touch.
       </span>
     </Link>
   );

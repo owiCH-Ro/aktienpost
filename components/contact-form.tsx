@@ -8,12 +8,12 @@ type Status =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
-const BETREFF_OPTIONS = [
-  "Allgemeine Frage",
-  "Frage zu einer Strategie",
-  "Technisches Problem",
-  "Kündigung/Abo",
-  "Sonstiges",
+const SUBJECT_OPTIONS = [
+  "General question",
+  "Question about the strategy",
+  "Technical issue",
+  "Cancellation / billing",
+  "Other",
 ] as const;
 
 export function ContactForm() {
@@ -33,8 +33,8 @@ export function ContactForm() {
     const payload = {
       name: String(fd.get("name") || ""),
       email: String(fd.get("email") || ""),
-      betreff: String(fd.get("betreff") || ""),
-      nachricht: String(fd.get("nachricht") || ""),
+      subject: String(fd.get("subject") || ""),
+      message: String(fd.get("message") || ""),
       wantsPhone: fd.get("wantsPhone") === "on",
       phone: String(fd.get("phone") || ""),
       wantsDemo: fd.get("wantsDemo") === "on",
@@ -62,20 +62,20 @@ export function ContactForm() {
         setStatus({
           kind: "error",
           message:
-            "Sie haben das Nachrichten-Limit für diese Stunde erreicht. Bitte versuchen Sie es später erneut.",
+            "You've reached the message limit for this hour. Please try again later.",
         });
         return;
       }
       setStatus({
         kind: "error",
         message:
-          "Leider konnte Ihre Nachricht nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@aktienpost.ch.",
+          "Sorry, your message couldn't be sent. Please try again or email us directly at info@stockpost.ai.",
       });
     } catch {
       setStatus({
         kind: "error",
         message:
-          "Leider konnte Ihre Nachricht nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@aktienpost.ch.",
+          "Sorry, your message couldn't be sent. Please try again or email us directly at info@stockpost.ai.",
       });
     }
   }
@@ -83,10 +83,9 @@ export function ContactForm() {
   if (status.kind === "success") {
     return (
       <div className="rounded-xl border border-bullish/30 bg-bullish/5 p-8">
-        <h3 className="font-serif text-[22px] text-navy">Nachricht gesendet.</h3>
+        <h3 className="font-serif text-[22px] text-navy">Message sent.</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-ink/85">
-          Vielen Dank für Ihre Nachricht. Wir antworten in der Regel innerhalb
-          von 24 Stunden.
+          Thanks for reaching out. We usually reply within 24 hours.
         </p>
       </div>
     );
@@ -109,7 +108,7 @@ export function ContactForm() {
         error={fieldErrors.name}
       />
       <Field
-        label="E-Mail"
+        label="Email"
         name="email"
         type="email"
         autoComplete="email"
@@ -119,41 +118,41 @@ export function ContactForm() {
 
       <label className="flex flex-col gap-2">
         <span className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-          Betreff
+          Subject
         </span>
         <select
-          name="betreff"
+          name="subject"
           defaultValue=""
           required
-          className={inputClass(!!fieldErrors.betreff)}
+          className={inputClass(!!fieldErrors.subject)}
         >
           <option value="" disabled>
-            Bitte wählen …
+            Please choose …
           </option>
-          {BETREFF_OPTIONS.map((b) => (
+          {SUBJECT_OPTIONS.map((b) => (
             <option key={b} value={b}>
               {b}
             </option>
           ))}
         </select>
-        {fieldErrors.betreff && <ErrorMsg>{fieldErrors.betreff}</ErrorMsg>}
+        {fieldErrors.subject && <ErrorMsg>{fieldErrors.subject}</ErrorMsg>}
       </label>
 
       <label className="flex flex-col gap-2">
         <span className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-          Nachricht
+          Message
         </span>
         <textarea
-          name="nachricht"
+          name="message"
           required
           rows={7}
-          className={inputClass(!!fieldErrors.nachricht)}
+          className={inputClass(!!fieldErrors.message)}
         />
-        {fieldErrors.nachricht && <ErrorMsg>{fieldErrors.nachricht}</ErrorMsg>}
+        {fieldErrors.message && <ErrorMsg>{fieldErrors.message}</ErrorMsg>}
       </label>
 
       {/* Optional call-back + demo checkboxes. Both funnel through
-          to the /api/contact email body so Oliver can triage faster. */}
+          to the /api/contact email body so we can triage faster. */}
       <div className="flex flex-col gap-3 rounded-lg border border-line bg-cream-dark/30 px-4 py-4">
         <label className="flex items-start gap-3 text-[14px] leading-relaxed text-ink/85">
           <input
@@ -163,19 +162,19 @@ export function ContactForm() {
             onChange={(e) => setWantsPhone(e.target.checked)}
             className="mt-[3px] h-4 w-4 flex-none accent-gold"
           />
-          <span>Ich möchte telefonisch kontaktiert werden</span>
+          <span>I'd like to be contacted by phone</span>
         </label>
 
         {wantsPhone && (
           <label className="mt-1 flex flex-col gap-2 pl-7">
             <span className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-              Telefonnummer
+              Phone number
             </span>
             <input
               name="phone"
               type="tel"
               autoComplete="tel"
-              placeholder="+41 …"
+              placeholder="+1 …"
               className={inputClass(!!fieldErrors.phone)}
             />
             {fieldErrors.phone && <ErrorMsg>{fieldErrors.phone}</ErrorMsg>}
@@ -189,8 +188,8 @@ export function ContactForm() {
             className="mt-[3px] h-4 w-4 flex-none accent-gold"
           />
           <span>
-            Ich möchte eine persönliche Vorführung der Strategien (ca.
-            15&nbsp;Min.)
+            I'd like a personal walkthrough of the strategy (about
+            15&nbsp;min)
           </span>
         </label>
       </div>
@@ -223,7 +222,7 @@ export function ContactForm() {
         disabled={submitting}
         className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-gold px-6 py-3 text-base font-medium text-white transition-colors hover:bg-gold-dark disabled:opacity-60 sm:w-auto sm:self-start sm:text-[15px]"
       >
-        {submitting ? "Wird gesendet …" : "Nachricht senden"}
+        {submitting ? "Sending …" : "Send message"}
       </button>
     </form>
   );

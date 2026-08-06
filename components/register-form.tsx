@@ -10,21 +10,13 @@ type Status =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
-type PlanKey = "basis" | "plus" | "premium";
-
-const PLANS: Array<{ value: PlanKey; label: string; price: string }> = [
-  { value: "basis", label: "Basis", price: "CHF 49 / Monat" },
-  { value: "plus", label: "Plus", price: "CHF 99 / Monat" },
-  { value: "premium", label: "Premium", price: "CHF 149 / Monat" },
-];
-
-const isPlan = (v: string | undefined): v is PlanKey =>
-  v === "basis" || v === "plus" || v === "premium";
-
+// stockpost.ai ships a single plan, so there is no plan picker — the
+// `plan` field is sent as a fixed value. `defaultPlan` is kept in the
+// signature for backwards compatibility with the /signup?plan= links.
 export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
+  void defaultPlan;
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const initialPlan: PlanKey = isPlan(defaultPlan) ? defaultPlan : "plus";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,11 +26,11 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
     const form = e.currentTarget;
     const fd = new FormData(form);
     const payload = {
-      vorname: String(fd.get("vorname") || ""),
-      nachname: String(fd.get("nachname") || ""),
+      firstName: String(fd.get("firstName") || ""),
+      lastName: String(fd.get("lastName") || ""),
       email: String(fd.get("email") || ""),
-      plan: String(fd.get("plan") || ""),
-      telefon: String(fd.get("telefon") || ""),
+      plan: "standard",
+      phone: String(fd.get("phone") || ""),
       referral: String(fd.get("referral") || ""),
       website: String(fd.get("website") || ""), // honeypot
     };
@@ -55,8 +47,8 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
         setStatus({ kind: "success" });
         // Meta Pixel Lead conversion — fires once per successful registration.
         fbqTrack("Lead", {
-          content_name: "Anmeldung",
-          content_category: payload.plan || undefined,
+          content_name: "Signup",
+          content_category: payload.plan,
         });
         form.reset();
         return;
@@ -70,20 +62,20 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
         setStatus({
           kind: "error",
           message:
-            "Zu viele Anmeldungen von dieser Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
+            "Too many signups from this connection. Please try again in an hour.",
         });
         return;
       }
       setStatus({
         kind: "error",
         message:
-          "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@aktienpost.ch.",
+          "Your signup couldn't be sent. Please try again or email us directly at info@stockpost.ai.",
       });
     } catch {
       setStatus({
         kind: "error",
         message:
-          "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@aktienpost.ch.",
+          "Your signup couldn't be sent. Please try again or email us directly at info@stockpost.ai.",
       });
     }
   }
@@ -92,11 +84,11 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
     return (
       <div className="rounded-xl border border-bullish/30 bg-bullish/5 p-8">
         <h3 className="font-serif text-[22px] text-navy">
-          Vielen Dank für Ihre Anmeldung!
+          Thank you for signing up!
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-ink/85">
-          Wir werden uns innerhalb von 24 Stunden bei Ihnen melden, um Ihr
-          Abonnement zu aktivieren.
+          We'll get back to you within 24 hours to activate your
+          subscription.
         </p>
       </div>
     );
@@ -112,25 +104,25 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field
-          label="Vorname"
-          name="vorname"
+          label="First name"
+          name="firstName"
           type="text"
           autoComplete="given-name"
           required
-          error={fieldErrors.vorname}
+          error={fieldErrors.firstName}
         />
         <Field
-          label="Nachname"
-          name="nachname"
+          label="Last name"
+          name="lastName"
           type="text"
           autoComplete="family-name"
           required
-          error={fieldErrors.nachname}
+          error={fieldErrors.lastName}
         />
       </div>
 
       <Field
-        label="E-Mail"
+        label="Email"
         name="email"
         type="email"
         autoComplete="email"
@@ -138,35 +130,36 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
         error={fieldErrors.email}
       />
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-          Gewünschter Plan
-        </legend>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {PLANS.map((p) => (
-            <PlanOption
-              key={p.value}
-              value={p.value}
-              label={p.label}
-              price={p.price}
-              defaultChecked={p.value === initialPlan}
-            />
-          ))}
+      {/* Single plan — surfaced as a static summary so applicants see
+          exactly what they're signing up for. */}
+      <div className="rounded-lg border border-gold/40 bg-gold/5 px-4 py-4">
+        <div className="text-[11px] uppercase tracking-[0.18em] text-gold-dark">
+          Your plan
         </div>
-        {fieldErrors.plan && <ErrorMsg>{fieldErrors.plan}</ErrorMsg>}
-      </fieldset>
+        <div className="mt-1 flex items-baseline justify-between gap-3">
+          <span className="font-serif text-[18px] text-navy">
+            US Tech Growth
+          </span>
+          <span className="text-[13px] text-secondary">
+            $49 / month · $490 / year
+          </span>
+        </div>
+        <p className="mt-2 text-[12px] text-muted">
+          30-day free trial. Cancel anytime.
+        </p>
+      </div>
 
       <Field
-        label="Telefonnummer (optional)"
-        name="telefon"
+        label="Phone number (optional)"
+        name="phone"
         type="tel"
         autoComplete="tel"
-        error={fieldErrors.telefon}
+        error={fieldErrors.phone}
       />
 
       <label className="flex flex-col gap-2">
         <span className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-          Wie sind Sie auf aktienpost.ch aufmerksam geworden?
+          How did you hear about stockpost.ai?
           <span className="ml-2 normal-case tracking-normal text-muted">
             (optional)
           </span>
@@ -206,58 +199,22 @@ export function RegisterForm({ defaultPlan }: { defaultPlan?: string }) {
         disabled={submitting}
         className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-gold px-6 py-3 text-base font-medium text-white transition-colors hover:bg-gold-dark disabled:opacity-60 sm:w-auto sm:self-start sm:text-[15px]"
       >
-        {submitting ? "Wird gesendet …" : "Jetzt anmelden"}
+        {submitting ? "Sending …" : "Start free trial"}
       </button>
 
       <p className="text-[12px] leading-relaxed text-muted">
-        Nach dem Absenden melden wir uns innerhalb von 24 Stunden, um Ihr
-        Abonnement zu aktivieren. Mit dem Absenden akzeptieren Sie unsere{" "}
-        <a className="underline underline-offset-2 hover:text-navy" href="/agb">
-          AGB
+        After you submit, we'll reach out within 24 hours to activate your
+        subscription. By submitting you accept our{" "}
+        <a className="underline underline-offset-2 hover:text-navy" href="/terms">
+          Terms
         </a>{" "}
-        und{" "}
-        <a className="underline underline-offset-2 hover:text-navy" href="/datenschutz">
-          Datenschutzerklärung
+        and{" "}
+        <a className="underline underline-offset-2 hover:text-navy" href="/privacy">
+          Privacy Policy
         </a>
         .
       </p>
     </form>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Plan radio card
-// ---------------------------------------------------------------------------
-
-function PlanOption({
-  value,
-  label,
-  price,
-  defaultChecked,
-}: {
-  value: PlanKey;
-  label: string;
-  price: string;
-  defaultChecked: boolean;
-}) {
-  return (
-    <label className="group relative flex min-h-[56px] cursor-pointer flex-col justify-center gap-1 rounded-lg border border-line bg-cream-dark/20 px-4 py-3 transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5 sm:min-h-0">
-      <input
-        type="radio"
-        name="plan"
-        value={value}
-        defaultChecked={defaultChecked}
-        className="peer sr-only"
-      />
-      <span className="font-serif text-[17px] text-navy">{label}</span>
-      <span className="text-[12px] uppercase tracking-[0.15em] text-secondary">
-        {price}
-      </span>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute right-3 top-3 h-3 w-3 rounded-full border border-line bg-white transition-all peer-checked:border-gold peer-checked:bg-gold"
-      />
-    </label>
   );
 }
 

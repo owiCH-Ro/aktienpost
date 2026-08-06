@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard — aktienpost.ch",
+  title: "Admin Dashboard — stockpost.ai",
   // Intentionally uncrawlable — this page is a private gate and
   // should never surface in search results.
   robots: { index: false, follow: false, noarchive: true },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // snapshot.
 export const dynamic = "force-dynamic";
 
-const COOKIE_NAME = "aktienpost_admin";
+const COOKIE_NAME = "stockpost_admin";
 
 interface Props {
   searchParams?: { error?: string | string[] };
@@ -34,7 +34,7 @@ export default function DashboardPage({ searchParams }: Props) {
               <span className="block text-sm leading-none font-bold">+</span>
             </span>
             <span className="text-lg font-semibold tracking-tight">
-              aktienpost
+              stockpost
               <span className="text-gold">.</span>
               <span className="ml-2 text-sm font-normal uppercase tracking-[0.22em] text-cream/70">
                 Admin
@@ -47,7 +47,7 @@ export default function DashboardPage({ searchParams }: Props) {
                 type="submit"
                 className="rounded-md border border-cream/30 px-4 py-1.5 text-sm font-medium text-cream transition-colors hover:bg-cream/10"
               >
-                Abmelden
+                Log out
               </button>
             </form>
           )}
@@ -71,10 +71,10 @@ function LoginPanel({ hasError }: { hasError: boolean }) {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="font-serif text-[32px] leading-tight text-navy">
-        Admin-Anmeldung
+        Admin login
       </h1>
       <p className="mt-3 text-[14px] text-secondary">
-        Dieser Bereich ist nicht öffentlich zugänglich.
+        This area is not publicly accessible.
       </p>
 
       <form
@@ -84,7 +84,7 @@ function LoginPanel({ hasError }: { hasError: boolean }) {
       >
         <label className="flex flex-col gap-2">
           <span className="text-[11px] uppercase tracking-[0.18em] text-secondary">
-            Passwort
+            Password
           </span>
           <input
             name="password"
@@ -98,7 +98,7 @@ function LoginPanel({ hasError }: { hasError: boolean }) {
 
         {hasError && (
           <p className="rounded-md border border-bearish/30 bg-bearish/5 px-4 py-3 text-[14px] text-bearish">
-            Falsches Passwort.
+            Incorrect password.
           </p>
         )}
 
@@ -106,7 +106,7 @@ function LoginPanel({ hasError }: { hasError: boolean }) {
           type="submit"
           className="self-start inline-flex items-center justify-center rounded-md bg-navy px-6 py-3 text-[15px] font-medium text-cream transition-colors hover:bg-navy-dark"
         >
-          Anmelden
+          Log in
         </button>
       </form>
     </div>
@@ -127,27 +127,27 @@ const CARDS: LinkCard[] = [
   {
     name: "Markets Dashboard",
     href: "https://markets-dashboard-peach.vercel.app/",
-    hint: "Signal- und Performance-Daten",
+    hint: "Signal and performance data",
   },
   {
     name: "Supabase",
     href: "https://supabase.com/dashboard",
-    hint: "Datenbank, Auth, Logs",
+    hint: "Database, auth, logs",
   },
   {
     name: "Vercel",
     href: "https://vercel.com/dashboard",
-    hint: "Deployments und Hosting",
+    hint: "Deployments and hosting",
   },
   {
     name: "Zoho Mail",
     href: "https://mail.zoho.eu",
-    hint: "info@aktienpost.ch Postfach",
+    hint: "info@stockpost.ai inbox",
   },
   {
     name: "Resend",
     href: "https://resend.com",
-    hint: "Transaktionale E-Mails",
+    hint: "Transactional email",
   },
 ];
 
@@ -158,7 +158,7 @@ function AdminPanel() {
         Admin Dashboard
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] text-secondary">
-        Schnellzugriff auf die von aktienpost.ch genutzten Tools.
+        Quick access to the tools used by stockpost.ai.
       </p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
