@@ -24,8 +24,11 @@ const PLAN_LABEL: Record<Plan, string> = {
   standard: "US Tech Growth ($49/month)",
 };
 
-const FROM = "stockpost.ai Signups <signups@stockpost.ai>";
-const TO = "info@stockpost.ai";
+// Temporary: stockpost.ai isn't verified in Resend yet, so we send via the
+// already-verified aktienpost.ch sender domain and route notifications to the
+// existing inbox. Switch both to stockpost.ai once that domain is verified.
+const FROM = "stockpost.ai Signups <signups@aktienpost.ch>";
+const TO = "info@aktienpost.ch";
 
 // 5 sign-ups per IP per hour — accommodates accidental retries without
 // opening the door to mass-signup spam.

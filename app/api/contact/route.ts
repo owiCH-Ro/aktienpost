@@ -26,8 +26,11 @@ const ALLOWED_SUBJECT = new Set([
   "Other",
 ]);
 
-const FROM = "stockpost.ai Contact <contact@stockpost.ai>";
-const TO = "info@stockpost.ai";
+// Temporary: stockpost.ai isn't verified in Resend yet, so we send via the
+// already-verified aktienpost.ch sender domain and route notifications to the
+// existing inbox. Switch both to stockpost.ai once that domain is verified.
+const FROM = "stockpost.ai Contact <contact@aktienpost.ch>";
+const TO = "info@aktienpost.ch";
 
 // 3 submissions per IP per hour.
 const RATE_LIMIT = 3;
